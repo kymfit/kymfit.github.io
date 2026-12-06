@@ -312,7 +312,15 @@ footer{padding:clamp(90px,11vw,140px) 0 36px;position:relative;overflow:hidden}
       </article>
     </div>
 
-    <div class="plans klub-1" style="margin-top:24px">
+    <div class="plans klub-2" style="margin-top:24px">
+      <article class="plan wide start rv" id="ny" style="background:linear-gradient(160deg,#1a2230 0%,var(--card) 60%);border-color:rgba(214,255,61,.5)">
+        <div class="top"><span class="label">❄ Новогоднее предложение</span><span class="badge">до 30 декабря</span></div>
+        <h3>Полгода в&nbsp;клубе</h3>
+        <div class="price"><b>3&nbsp;400&nbsp;₽</b><span><s>5&nbsp;300&nbsp;₽</s> · 6&nbsp;месяцев, около 570&nbsp;₽ в&nbsp;месяц</span></div>
+        <p class="note">Одна оплата без автосписаний. Можно взять себе или&nbsp;подарить&nbsp;— напишите в&nbsp;Telegram, кому оформить доступ.</p>
+        <a href="#" class="btn btn-lime" data-link="ny6">6 месяцев за&nbsp;3&nbsp;400&nbsp;₽ <span class="arr">→</span></a>
+        <p class="note" style="margin-top:16px">После оплаты пришлите чек в&nbsp;Telegram <a href="#" data-link="telegram" style="text-decoration:underline">@kymfit</a>&nbsp;— я&nbsp;отправлю ссылку на&nbsp;канал клуба.</p>
+      </article>
       <article class="plan wide start rv" id="oplata">
         <div class="top"><span class="label">Подписка</span><span class="badge">Пробная неделя</span></div>
         <h3>Вступить в&nbsp;клуб</h3>
@@ -372,7 +380,8 @@ const LINKS = {
   rehab:     "",   // Продамус: реабилитация 40 000 ₽
   month:     "",   // Продамус: ведение 45 000 ₽
   online:    "https://payform.ru/9lcZsWO/",   // Продамус: онлайн-программа 16 000 ₽
-  mornings:  "https://payform.ru/jdcZInC/"    // Продамус: зарядки 890 ₽ (разовая ссылка)
+  mornings:  "https://payform.ru/jdcZInC/",   // Продамус: подписка клуба 1 ₽ неделя, потом 890 ₽
+  ny6:       "https://payform.ru/42dbMqy/"   // Продамус: новогоднее предложение до 30.12, 6 месяцев клуба 3 400 ₽ (разовая)
 };
 
 document.querySelectorAll("[data-link]").forEach(a=>{
