@@ -256,10 +256,45 @@ footer{padding:clamp(90px,11vw,140px) 0 36px;position:relative;overflow:hidden}
   .marquee-track{animation:none}
 }
 </style>
+<style>
+/* ===== Новогоднее оформление (до 30.12) — удалить блок после акции ===== */
+.ny-bar{display:block;background:linear-gradient(90deg,#0a2240,#1d5592 50%,#0a2240);color:#e6f5ff;text-align:center;font:600 14px/1.35 var(--sans);padding:10px 16px;border-bottom:1px solid rgba(159,220,255,.3);transition:background .3s}
+.ny-bar b{color:#a8e1ff;font-weight:800}
+.ny-bar span.go{text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.ny-bar:hover{background:linear-gradient(90deg,#0c2a4f,#2364a8 50%,#0c2a4f)}
+.btn-ice{background:#a8e1ff;color:#06223f}
+.btn-ice:hover{transform:translateY(-2px);box-shadow:0 10px 30px -8px rgba(168,225,255,.55)}
+.ny-hero{scroll-margin-top:130px;position:relative;overflow:hidden;margin-top:40px;max-width:980px;border-radius:var(--r,28px);padding:clamp(28px,4vw,48px);background:radial-gradient(120% 140% at 85% 0%,#2b6db3 0%,#123a66 45%,#0b1f38 100%);border:1px solid rgba(168,225,255,.45);box-shadow:0 30px 80px -40px rgba(90,184,255,.6)}
+.ny-hero::before,.ny-hero::after{content:"❄";position:absolute;color:rgba(200,236,255,.13);pointer-events:none;line-height:1}
+.ny-hero::before{font-size:220px;right:-30px;top:-50px}
+.ny-hero::after{font-size:120px;right:180px;bottom:-40px}
+.ny-hero .top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:18px;position:relative}
+.ny-hero .label{font:600 12px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#cdeeff}
+.ny-hero .badge{font:700 11px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;background:#a8e1ff;color:#06223f;padding:7px 10px;border-radius:999px}
+.ny-hero h3{font:800 clamp(28px,3.6vw,46px)/1.05 var(--display);text-transform:uppercase;letter-spacing:-.03em;margin-bottom:14px;position:relative}
+.ny-hero h3 em{font-style:normal;color:#a8e1ff}
+.ny-hero .pr{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:16px;position:relative}
+.ny-hero .pr b{font:800 clamp(38px,4.6vw,58px)/1 var(--display);letter-spacing:-.03em}
+.ny-hero .pr s{color:#9cbcd6;font-size:20px}
+.ny-hero .pr span{color:#cfe6f5;font-size:15px}
+.ny-hero p{color:#dcecf7;max-width:560px;position:relative}
+.ny-hero .row{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:24px;position:relative}
+.ny-hero .row small{color:#b9d6ea;font-size:13.5px;max-width:320px;line-height:1.45}
+.plan.ny-card{background:radial-gradient(120% 140% at 85% 0%,#235f9e 0%,#11365e 50%,var(--card) 100%)!important;border-color:rgba(168,225,255,.5)!important}
+.plan.ny-card .badge{background:#a8e1ff;color:#06223f}
+.plan.ny-card .label{color:#cdeeff}
+.plan.ny-card .note{border-left-color:#a8e1ff}
+.snow{position:fixed;inset:0;pointer-events:none;z-index:45;overflow:hidden}
+.snow i{position:absolute;top:-6vh;color:#dff3ff;font-style:normal;line-height:1;opacity:.8;text-shadow:0 0 6px rgba(168,225,255,.6);animation:nyfall linear infinite}
+@keyframes nyfall{0%{transform:translate3d(0,-6vh,0) rotate(0)}50%{transform:translate3d(var(--sx,20px),52vh,0) rotate(180deg)}100%{transform:translate3d(0,112vh,0) rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.snow{display:none}}
+@media (max-width:620px){.ny-bar{font-size:13px;padding:9px 12px}.ny-hero::before{font-size:150px}.ny-hero .row .btn{width:100%;justify-content:center}}
+</style>
 </head>
 <body>
 
 <header id="top">
+  <a class="ny-bar" href="klub.html#ny">❄ <b>Новогоднее предложение:</b> полгода утренних зарядок за&nbsp;3&nbsp;400&nbsp;₽ вместо 5&nbsp;300&nbsp;₽ · до&nbsp;30&nbsp;декабря <span class="go">Подробнее&nbsp;→</span></a>
   <div class="wrap nav">
     <a href="#" class="logo">КИМ<span>.</span></a>
     <ul>
@@ -578,6 +613,16 @@ if(!reduce && matchMedia("(pointer:fine)").matches){
     hero.style.setProperty("--my", ((e.clientY-r.top)/r.height*100)+"%");
   });
 }
+</script>
+<script>
+/* снежинки (новогоднее оформление, удалить после акции) */
+(function(){var s=document.createElement('div');s.className='snow';s.setAttribute('aria-hidden','true');
+var n=window.innerWidth<700?18:34,ch=['❄','❅','❆','•'];
+for(var i=0;i<n;i++){var f=document.createElement('i');f.textContent=ch[i%4];
+var size=(ch[i%4]==='•'?6:10)+Math.random()*14;f.style.left=(Math.random()*100)+'vw';f.style.fontSize=size+'px';
+f.style.opacity=(.35+Math.random()*.5).toFixed(2);f.style.setProperty('--sx',(Math.random()*80-40)+'px');
+f.style.animationDuration=(9+Math.random()*12)+'s';f.style.animationDelay=(-Math.random()*20)+'s';s.appendChild(f);}
+document.body.appendChild(s);})();
 </script>
 </body>
 </html>
