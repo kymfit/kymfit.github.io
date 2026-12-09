@@ -400,6 +400,21 @@ footer{padding:clamp(90px,11vw,140px) 0 36px;position:relative;overflow:hidden}
         <a href="#" class="btn btn-lime" data-link="consult">Записаться на консультацию <span class="arr">→</span></a>
       </article>
 
+      <!-- Новогоднее предложение (до 30.12) — скрывается само 31.12; после акции удалить блок -->
+      <article class="plan wide ny-card rv" id="ny-offer" data-until="2026-12-31T00:00:00+03:00">
+        <div class="top"><span class="label">❄ Новогоднее предложение · до&nbsp;30&nbsp;декабря</span><span class="badge">Можно подарить</span></div>
+        <h3>Полгода в&nbsp;клубе утренних зарядок</h3>
+        <p class="desc">Одна оплата на&nbsp;6&nbsp;месяцев ежедневных зарядок: мобильность, суставы, дыхание и&nbsp;хорошее самочувствие с&nbsp;самого утра. Без автосписаний.</p>
+        <div class="price"><b>3&nbsp;400&nbsp;₽</b><span><s>5&nbsp;300&nbsp;₽</s> · около 570&nbsp;₽ в&nbsp;месяц</span></div>
+        <ul class="incl">
+          <li>Прямые эфиры каждый день в&nbsp;7:00 по&nbsp;Москве</li>
+          <li>Закрытый Telegram-канал: записи зарядок и&nbsp;чат участников</li>
+          <li>Подарок близкому: оплатите и&nbsp;напишите мне, кому оформить</li>
+        </ul>
+        <p class="note">Предложение действует до&nbsp;30&nbsp;декабря включительно.</p>
+        <a href="klub.html#ny" class="btn btn-ice">Забрать полгода за&nbsp;3&nbsp;400&nbsp;₽ <span class="arr">→</span></a>
+      </article>
+
       <!-- Зарядки -->
       <article class="plan wide rv" style="--d:1" id="zaryadki">
         <div class="top"><span class="label">Клуб · каждое утро</span></div>
@@ -623,6 +638,10 @@ var size=(ch[i%4]==='•'?6:10)+Math.random()*14;f.style.left=(Math.random()*100
 f.style.opacity=(.35+Math.random()*.5).toFixed(2);f.style.setProperty('--sx',(Math.random()*80-40)+'px');
 f.style.animationDuration=(9+Math.random()*12)+'s';f.style.animationDelay=(-Math.random()*20)+'s';s.appendChild(f);}
 document.body.appendChild(s);})();
+</script>
+<script>
+/* новогодняя акция: после 30.12 скрыть плашку и карточку */
+(function(){if(Date.now()>=Date.parse('2026-12-31T00:00:00+03:00')){document.querySelectorAll('.ny-bar,#ny-offer').forEach(function(e){e.remove()});var s=document.querySelector('.snow');if(s)s.remove();}})();
 </script>
 </body>
 </html>
